@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="870" viewBox="0 0 1440 870" role="img" aria-labelledby="title desc">
+  <title id="title">DevOnboard.ai system architecture</title>
+  <desc id="desc">The React frontend calls the Express API. The indexing pipeline clones a GitHub repository, builds its file tree and chunks source code, generates Google Gemini embeddings and stores vectors in Pinecone. The question pipeline embeds the user question, retrieves the top five code matches from Pinecone, combines the matches with recent chat history and optional active file content, then generates an answer with Gemini 2.5 Flash. MongoDB stores users, repository metadata and chat messages.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#080d1d"/><stop offset="1" stop-color="#121734"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0L8 4.5L0 9Z" fill="#818cf8"/>
+    </marker>
+    <marker id="tealArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0L8 4.5L0 9Z" fill="#5eead4"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="870" rx="28" fill="url(#bg)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="40" y="41" width="9" height="53" rx="4.5" fill="#818cf8"/>
+    <text x="65" y="65" fill="#f1f5f9" font-size="31" font-weight="700">DevOnboard<tspan fill="#a5b4fc">.ai</tspan></text>
+    <text x="66" y="92" fill="#a8b5ce" font-size="17">System architecture · Repository indexing and retrieval-augmented generation</text>
+    <rect x="1163" y="51" width="237" height="32" rx="16" fill="#20234c" stroke="#555caa"/>
+    <text x="1281" y="72" fill="#c7d2fe" font-size="13" text-anchor="middle" font-weight="700" letter-spacing="1">FULL-STACK AI SYSTEM</text>
+
+    <!-- Common application layer -->
+    <rect x="40" y="124" width="1360" height="116" rx="18" fill="#111b32" stroke="#303f62"/>
+    <text x="64" y="150" fill="#9aa9cb" font-size="13" font-weight="700" letter-spacing="1.5">APPLICATION LAYER</text>
+    <rect x="64" y="161" width="540" height="58" rx="10" fill="#192641" stroke="#41608a"/>
+    <circle cx="90" cy="190" r="10" fill="#243b56" stroke="#67e8f9"/><circle cx="90" cy="190" r="3" fill="#67e8f9"/>
+    <text x="115" y="185" fill="#e0f2fe" font-size="19" font-weight="700">React / Vite frontend</text>
+    <text x="115" y="205" fill="#9fb4d1" font-size="14">Repository dashboard · File explorer · AI chat</text>
+    <path d="M620 183H794" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M794 202H620" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text x="707" y="175" fill="#a5b4fc" font-size="12" text-anchor="middle">REST / JSON</text>
+    <rect x="809" y="161" width="566" height="58" rx="10" fill="#192641" stroke="#41608a"/>
+    <text x="832" y="185" fill="#e2e8f0" font-size="19" font-weight="700">Node.js / Express backend</text>
+    <text x="832" y="205" fill="#9fb4d1" font-size="14">JWT verification · Indexing and chat controllers</text>
+
+    <!-- Indexing lane -->
+    <rect x="40" y="260" width="1360" height="226" rx="18" fill="#11182d" stroke="#38416d"/>
+    <rect x="64" y="280" width="29" height="29" rx="8" fill="#4f46a0"/>
+    <text x="78.5" y="300" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+    <text x="104" y="300" fill="#c7d2fe" font-weight="700" font-size="21">Repository indexing</text>
+    <text x="1375" y="299" text-anchor="end" fill="#a5b4fc" font-size="14">POST /api/repo/index-repo</text>
+    <g stroke="#818cf8" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M363 374H391"/><path d="M693 374H721"/><path d="M1023 374H1051"/>
+    </g>
+    <g>
+      <rect x="64" y="322" width="298" height="119" rx="13" fill="#1b2840" stroke="#52628f"/>
+      <text x="82" y="348" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">GITHUB / GIT</text>
+      <text x="82" y="375" fill="#f1f5f9" font-weight="700" font-size="19">Clone repository</text>
+      <text x="82" y="399" fill="#b0bfd7" font-size="14">Public GitHub URL</text>
+      <text x="82" y="419" fill="#b0bfd7" font-size="14">Shallow clone · depth 1</text>
+      <rect x="394" y="322" width="298" height="119" rx="13" fill="#1b2840" stroke="#52628f"/>
+      <text x="412" y="348" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">LANGCHAIN</text>
+      <text x="412" y="375" fill="#f1f5f9" font-weight="700" font-size="19">Tree &amp; code chunks</text>
+      <text x="412" y="399" fill="#b0bfd7" font-size="14">1,000 characters · 200 overlap</text>
+      <text x="412" y="419" fill="#b0bfd7" font-size="14">File paths and line ranges</text>
+      <rect x="724" y="322" width="298" height="119" rx="13" fill="#22254b" stroke="#777ede"/>
+      <text x="742" y="348" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">GOOGLE GEMINI</text>
+      <text x="742" y="375" fill="#f1f5f9" font-weight="700" font-size="19">Generate embeddings</text>
+      <text x="742" y="399" fill="#c4c8ee" font-size="14">gemini-embedding-001</text>
+      <text x="742" y="419" fill="#c4c8ee" font-size="14">Convert chunks into vectors</text>
+      <rect x="1054" y="322" width="322" height="119" rx="13" fill="#123039" stroke="#43b5b0"/>
+      <text x="1072" y="348" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="1">PINECONE VECTOR INDEX</text>
+      <text x="1072" y="375" fill="#f0fdfa" font-weight="700" font-size="19">Store vectors</text>
+      <text x="1072" y="399" fill="#a5d6d2" font-size="14">Embeddings + code text</text>
+      <text x="1072" y="419" fill="#a5d6d2" font-size="14">Repository URL + source metadata</text>
+    </g>
+    <text x="65" y="466" fill="#a8b5ce" font-size="14">Repository metadata and progress saved to MongoDB · Temporary clone removed after successful indexing</text>
+
+    <!-- Shared vector-store relationship -->
+    <path d="M1215 441V497H543V553" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#tealArrow)"/>
+    <rect x="786" y="484" width="230" height="25" rx="12" fill="#123039" stroke="#27666e"/>
+    <text x="901" y="501" fill="#7ce4d9" font-size="12" text-anchor="middle" font-weight="700">SHARED VECTOR INDEX</text>
+
+    <!-- Retrieval lane -->
+    <rect x="40" y="518" width="1360" height="222" rx="18" fill="#11182d" stroke="#38416d"/>
+    <rect x="64" y="536" width="29" height="29" rx="8" fill="#4f46a0"/>
+    <text x="78.5" y="556" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text>
+    <text x="104" y="556" fill="#c7d2fe" font-weight="700" font-size="21">RAG question pipeline</text>
+    <text x="1375" y="555" text-anchor="end" fill="#a5b4fc" font-size="14">POST /api/repo/ask</text>
+    <!-- continue shared-index connection above retrieval card -->
+    <path d="M543 518V576" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="7 6" fill="none" marker-end="url(#tealArrow)"/>
+    <g stroke="#818cf8" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M363 637H391"/><path d="M693 637H721"/><path d="M1023 637H1051"/>
+    </g>
+    <rect x="64" y="578" width="298" height="117" rx="13" fill="#22254b" stroke="#777ede"/>
+    <text x="82" y="603" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">GOOGLE GEMINI</text>
+    <text x="82" y="630" fill="#f1f5f9" font-weight="700" font-size="19">Embed question</text>
+    <text x="82" y="655" fill="#c4c8ee" font-size="14">Natural-language user query</text>
+    <text x="82" y="675" fill="#c4c8ee" font-size="14">Same embedding model</text>
+    <rect x="394" y="578" width="298" height="117" rx="13" fill="#123039" stroke="#43b5b0"/>
+    <text x="412" y="603" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="1">PINECONE SEMANTIC SEARCH</text>
+    <text x="412" y="630" fill="#f0fdfa" font-weight="700" font-size="19">Retrieve code context</text>
+    <text x="412" y="655" fill="#a5d6d2" font-size="14">Top 5 vector matches</text>
+    <text x="412" y="675" fill="#a5d6d2" font-size="14">Filtered by repository URL</text>
+    <rect x="724" y="578" width="298" height="117" rx="13" fill="#1b2840" stroke="#52628f"/>
+    <text x="742" y="603" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">EXPRESS CHAT CONTROLLER</text>
+    <text x="742" y="630" fill="#f1f5f9" font-weight="700" font-size="19">Augment prompt</text>
+    <text x="742" y="655" fill="#b0bfd7" font-size="14">Code + last 6 chat messages</text>
+    <text x="742" y="675" fill="#b0bfd7" font-size="14">Optional active-file content</text>
+    <rect x="1054" y="578" width="322" height="117" rx="13" fill="#22254b" stroke="#777ede"/>
+    <text x="1072" y="603" fill="#a5b4fc" font-size="12" font-weight="700" letter-spacing="1">GOOGLE GEMINI 2.5 FLASH</text>
+    <text x="1072" y="630" fill="#f1f5f9" font-weight="700" font-size="19">Generate response</text>
+    <text x="1072" y="655" fill="#c4c8ee" font-size="14">Answer with source references</text>
+    <text x="1072" y="675" fill="#c4c8ee" font-size="14">Return Markdown to React chat</text>
+    <text x="65" y="722" fill="#a8b5ce" font-size="14">AI-generated output supports code explanations, architecture review, security suggestions, refactoring and README drafting.</text>
+
+    <!-- Persistence -->
+    <rect x="40" y="758" width="1360" height="75" rx="16" fill="#112e30" stroke="#367d75"/>
+    <g fill="none" stroke="#6ee7b7" stroke-width="2">
+      <ellipse cx="84" cy="781" rx="15" ry="6"/><path d="M69 781V806C69 814 99 814 99 806V781M69 793C69 800 99 800 99 793"/>
+    </g>
+    <text x="113" y="786" fill="#a7f3d0" font-size="19" font-weight="700">MongoDB / Mongoose</text>
+    <text x="113" y="809" fill="#a4d4c8" font-size="13">Application persistence</text>
+    <path d="M376 773V818M707 773V818M1059 773V818" stroke="#32635e"/>
+    <text x="398" y="786" fill="#d1fae5" font-size="15" font-weight="700">Users</text>
+    <text x="398" y="809" fill="#a4d4c8" font-size="13">Account data and hashed passwords</text>
+    <text x="730" y="786" fill="#d1fae5" font-size="15" font-weight="700">Repositories</text>
+    <text x="730" y="809" fill="#a4d4c8" font-size="13">File tree and indexing status</text>
+    <text x="1081" y="786" fill="#d1fae5" font-size="15" font-weight="700">Messages</text>
+    <text x="1081" y="809" fill="#a4d4c8" font-size="13">Chat history · read and write</text>
+    <text x="40" y="854" fill="#8292ad" font-size="12">DevOnboard.ai  /  Architecture based on repository implementation</text>
+    <text x="1400" y="854" text-anchor="end" fill="#8292ad" font-size="12">Meenal Joshi</text>
+  </g>
+</svg>
