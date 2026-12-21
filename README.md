@@ -36,7 +36,11 @@ indexes a GitHub repository, explores source files,
 answers repository-specific questions, provides source
 references, and generates documentation.
 
-[Watch Demo Video](./client/public/devOnboardExplanation.ai.mp4) 
+
+
+https://github.com/user-attachments/assets/a39f80e2-5c12-4f72-abcb-a5e1c85d873f
+
+
 
 ## Features
 
