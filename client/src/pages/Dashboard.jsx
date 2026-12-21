@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from "../config/api";
 import { useNavigate } from 'react-router-dom'; 
 import Sidebar from '../components/Sidebar';
 import ChatWindow from '../components/ChatWindow';
@@ -7,7 +8,7 @@ import FileTree from '../components/Explorer/FileTree';
 import FileViewer from '../components/Explorer/FileViewer';
 import { Send, Loader2, Brain, MessageSquare, ShieldAlert, FileText, Zap, Sparkles } from 'lucide-react';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = `${API_URL}/api`;
 
 const Dashboard = () => {
   const navigate = useNavigate(); 

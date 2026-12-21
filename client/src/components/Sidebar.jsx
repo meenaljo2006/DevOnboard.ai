@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Github, Loader2, Plus, Bot, CheckCircle2, AlertCircle, LogOut, Brain } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from "../config/api";
 
 const Sidebar = ({ onIndexSuccess, onSelectRepo, indexedRepos, activeRepo, user, onLogout }) => {
   const [url, setUrl] = useState('');
@@ -18,7 +19,7 @@ const Sidebar = ({ onIndexSuccess, onSelectRepo, indexedRepos, activeRepo, user,
         const config = getAuthHeaders();
         if (!config) return; 
 
-        const res = await axios.get('http://localhost:5000/api/repo/all-status', config); 
+        const res = await axios.get(`${API_URL}/api/repo/all-status`, config);
         if (res.data.success) {
           setLocalRepos(res.data.repos);
         }
@@ -40,7 +41,7 @@ const Sidebar = ({ onIndexSuccess, onSelectRepo, indexedRepos, activeRepo, user,
         return;
       }
 
-      const res = await axios.post('http://localhost:5000/api/repo/index-repo', { repoUrl: url }, config);
+      const res = await axios.post(`${API_URL}/api/repo/index-repo`, { repoUrl: url }, config);
       
       if (res.data.success) {
         setUrl('');
