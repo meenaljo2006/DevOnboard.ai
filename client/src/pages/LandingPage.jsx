@@ -358,7 +358,7 @@ const LandingPage = () => {
               className="w-full aspect-video rounded-2xl bg-black"
               aria-label="DevOnboard.ai application demonstration"
             >
-              <source src="/demo.mp4" type="video/mp4" />
+              <source src="/devOnboard.ai (1).mp4" type="video/mp4" />
               Your browser does not support video playback.
             </video>
           </motion.div>
