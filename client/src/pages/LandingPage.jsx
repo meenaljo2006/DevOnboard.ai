@@ -1,43 +1,12 @@
 import React, { useRef, useEffect,useState } from 'react';
 import { motion, useScroll, useTransform ,AnimatePresence} from 'framer-motion';
-import { Brain, ArrowRight, Sparkles, ShieldCheck, Zap, Code, Book, CreditCard ,Badge,Star,Shield,Check,X} from 'lucide-react';
+import { Brain, ArrowRight, Sparkles, Github,MonitorPlay, FolderTree, Search, FileText, ShieldCheck, Zap, Code, Book, CreditCard ,Badge,Star,Shield,Check,X} from 'lucide-react';
 import FeatureCard from '../components/FeatureCard';
 import axios from 'axios';
 
-const plans = [
-  {
-    id: 'hobby',
-    name: 'Hobby',
-    icon: Star,
-    price: { monthly: 0, yearly: 0 },
-    description: 'Perfect for personal projects and learning.',
-    features: ['5 Repositories', 'Basic Security Audit', 'AI Logic Mapping', 'Community Support'],
-    cta: 'Start for Free'
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    icon: Zap,
-    price: { monthly: 49, yearly: 39 },
-    description: 'Advanced tools for professional developers.',
-    features: ['Unlimited Repos', 'Deep Security Scan', 'Refactoring Suggestions', 'Priority AI Access'],
-    cta: 'Get Started Pro',
-    popular: true
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    icon: Shield,
-    price: { monthly: 199, yearly: 159 },
-    description: 'Custom solutions for large scale teams.',
-    features: ['Custom AI Training', 'SSO & IAM', 'Dedicated Support', 'SLA Guarantee'],
-    cta: 'Contact Sales'
-  }
-];
-
 const LandingPage = () => {
   const videoRef = useRef(null);
-  const [frequency, setFrequency] = useState('monthly');
+  const demoVideoRef = useRef(null);
   const { scrollY } = useScroll();
 
   const [authMode, setAuthMode] = useState(null);
@@ -54,6 +23,29 @@ const LandingPage = () => {
     if (videoRef.current) {
       videoRef.current.playbackRate = 0.85; 
     }
+  }, []);
+
+  useEffect(() => {
+    const video = demoVideoRef.current;
+
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      {
+        threshold: 0.5,
+      }
+    );
+
+    observer.observe(video);
+
+    return () => observer.disconnect();
   }, []);
 
   const handleAuthSubmit = async (e) => {
@@ -101,9 +93,20 @@ const LandingPage = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-8 text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
-          <a href="#features" className="hover:text-white transition-all flex items-center gap-2"><Code size={14}/> Explore</a>
-          <a href="#docs" className="hover:text-white transition-all flex items-center gap-2"><Book size={14}/> Docs</a>
-          <a href="#pricing" className="hover:text-white transition-all flex items-center gap-2"><CreditCard size={14}/> Pricing</a>
+          <a href="#features" className="hover:text-white transition-all flex items-center gap-2">
+            <Code size={14}/> Features
+          </a>
+
+          <a href="#how-it-works" className="hover:text-white transition-all flex items-center gap-2">
+            <Book size={14}/> How It Works
+          </a>
+
+          <a 
+            href="#demo"
+            className="hover:text-white transition-all flex items-center gap-2"
+          >
+            <MonitorPlay size={14}/> Demo
+          </a>
         </div>
 
         <div className="flex gap-6 items-center font-bold text-slate-300 text-sm tracking-wide">
@@ -156,7 +159,7 @@ const LandingPage = () => {
 
           {/* Subtext */}
           <p className="text-slate-300 text-lg md:text-2xl mb-12 leading-relaxed max-w-3xl mx-auto font-medium drop-shadow-lg">
-            From "What is this?" to "I got this!" in minutes. Maps your repo, audits security, and refactors spaghetti code instantly.
+            From "What is this?" to "I got this!" Explore unfamiliar repositories, understand their architecture, and get AI-powered answers grounded in your source code.
           </p>
 
           {/* CTA Buttons */}
@@ -189,124 +192,211 @@ const LandingPage = () => {
             </a>
           </div>
 
-          {/* FEATURES SECTION */}
+        {/* FEATURES SECTION */}
         <section id="features" className="relative z-10 py-32 px-6 max-w-6xl mx-auto">
           <div className="text-center mb-10">
-
-            
             <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6">
-              Engineered for <span className="text-indigo-500">Autonomous</span> Mastery.
+              Engineered for <span className="text-indigo-500">Codebase</span> Understanding.
             </h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto font-medium">
-              Everything you need to transform from a stranger to a senior contributor in minutes.
+              Everything you need to explore, understand and navigate unfamiliar repositories.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { 
-                icon: <Zap size={32} />, 
-                title: "Instant Audit", 
-                desc: "Deep vector search through your entire repository to find logic flows and bottlenecks in milliseconds.",
-                color: "rgba(99, 102, 241, 0.25)" // Indigo
-              },
-              { 
-                icon: <ShieldCheck size={32} />, 
-                title: "Security Shield", 
-                desc: "Automated scan for hardcoded secrets, SQL injections, and vulnerable patterns across every branch.",
-                color: "rgba(16, 185, 129, 0.2)" // Emerald
-              },
-              { 
-                icon: <Brain size={32} />, 
-                title: "Semantic Context", 
-                desc: "Ask any complex architecture question and get line-by-line citations directly from your source code.",
-                color: "rgba(6, 182, 212, 0.2)" // Cyan
-              }
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">{
+            [
+                {
+                  icon: <Github size={22} />,
+                  title: "Repository Intelligence",
+                  desc: "Index GitHub repositories and make their source code searchable.",
+                  color: "rgba(99, 102, 241, 0.25)"
+                },
+                {
+                  icon: <Brain size={22} />,
+                  title: "Context-Aware AI",
+                  desc: "Ask questions about your codebase and receive context-aware answers.",
+                  color: "rgba(6, 182, 212, 0.2)"
+                },
+                {
+                  icon: <FolderTree size={22} />,
+                  title: "Codebase Explorer",
+                  desc: "Browse repository files with syntax highlighting and line numbers.",
+                  color: "rgba(168, 85, 247, 0.2)"
+                },
+                {
+                  icon: <Search size={22} />,
+                  title: "Semantic Search",
+                  desc: "Find relevant code using embeddings and vector similarity.",
+                  color: "rgba(59, 130, 246, 0.2)"
+                },
+                {
+                  icon: <ShieldCheck size={22} />,
+                  title: "AI Code Review",
+                  desc: "Explore potential security issues and refactoring suggestions.",
+                  color: "rgba(16, 185, 129, 0.2)"
+                },
+                {
+                  icon: <FileText size={22} />,
+                  title: "Smart Documentation",
+                  desc: "Generate README drafts and understand project architecture.",
+                  color: "rgba(245, 158, 11, 0.2)"
+                }
             ].map((f, i) => (
               <FeatureCard key={i} spotlightColor={f.color}>
-                <div className="flex flex-col h-full">
-                  <div className="mb-8 p-4 bg-white/5 w-fit rounded-2xl text-white border border-white/10 group-hover:scale-110 transition-transform">
-                    {f.icon}
+                <div className="flex flex-col h-full text-left">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 shrink-0 flex items-center justify-center bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-indigo-300">
+                      {f.icon}
+                    </div>
+
+                    <h3 className="text-lg font-semibold text-white tracking-tight">
+                      {f.title}
+                    </h3>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">{f.title}</h3>
-                  <p className="text-slate-500 leading-relaxed font-medium mb-8">
+                  <p className="text-slate-400 text-sm leading-relaxed">
                     {f.desc}
                   </p>
-                  
                 </div>
               </FeatureCard>
             ))}
           </div>
         </section>
 
+        {/* How it Works? */}
+        <section
+          id="how-it-works"
+          className="relative z-10 py-24 px-6 w-full max-w-7xl mx-auto text-center text-white"
+        >
+          <h2 className="text-4xl md:text-6xl font-black tracking-tighter mb-6">
+            From Repository to{" "}
+            <span className="text-indigo-400">Intelligence.</span>
+          </h2>
 
-      {/*PRICING SECTION*/}
-      <section className="relative z-10 py-32 px-6 max-w-7xl mx-auto text-center text-white">
-        <div className="mb-16">
+          <p className="text-slate-400 text-lg mb-16">
+            Understand how DevOnboard.ai transforms source code into meaningful answers.
+          </p>
 
-          <h2 className="text-5xl md:text-6xl font-black mb-6 tracking-tighter">Choose Your Plan</h2>
-          <div className="flex bg-white/5 p-1 rounded-2xl w-fit mx-auto border border-white/10 backdrop-blur-md">
-            <button 
-              onClick={() => setFrequency('monthly')}
-              className={`px-8 py-2 rounded-xl text-sm font-bold transition-all ${frequency === 'monthly' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
-            >
-              Monthly
-            </button>
-            <button 
-              onClick={() => setFrequency('yearly')}
-              className={`px-8 py-2 rounded-xl text-sm font-bold transition-all ${frequency === 'yearly' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
-            >
-              Yearly <span className="ml-1 text-[10px] text-emerald-400 font-black">-20%</span>
-            </button>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Github,
+                title: "Connect",
+                desc: "Submit your GitHub repository URL."
+              },
+              {
+                icon: Code,
+                title: "Index",
+                desc: "Clone the repository, split files into chunks and generate embeddings."
+              },
+              {
+                icon: Search,
+                title: "Retrieve",
+                desc: "Find relevant code through Pinecone vector search."
+              },
+              {
+                icon: Brain,
+                title: "Ask",
+                desc: "Get context-aware answers generated using Gemini."
+              }
+            ].map((step, index) => (
+              <motion.div
+                key={step.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15 }}
+                className="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8"
+              >
+                <div className="w-14 h-14 mx-auto mb-6 flex items-center justify-center bg-indigo-500/10 border border-indigo-500/20 rounded-2xl">
+                  <step.icon size={28} className="text-indigo-400" />
+                </div>
+
+                <h3 className="text-xl font-bold mb-3">
+                  {step.title}
+                </h3>
+
+                <p className="text-slate-400 text-sm leading-relaxed">
+                  {step.desc}
+                </p>
+              </motion.div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {plans.map((plan, i) => (
-            <motion.div
-              key={plan.id}
-              whileHover={{ y: -10 }}
-              className={`relative p-10 rounded-[3rem] border backdrop-blur-xl transition-all duration-500 flex flex-col text-left ${
-                plan.popular ? 'bg-white/10 border-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.2)]' : 'bg-white/[0.02] border-white/10'
-              }`}
+        {/* DEMO SECTION */}
+        <section
+          id="demo"
+          className="relative z-10 w-full max-w-6xl mx-auto py-24 px-6 scroll-mt-28"
+        >
+          <div className="text-center mb-12">
+
+            <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6">
+              See DevOnboard.ai{" "}
+              <span className="text-indigo-400">in Action.</span>
+            </h2>
+
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+              Watch how DevOnboard.ai helps developers explore repositories,
+              understand source code and ask context-aware questions.
+            </p>
+
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="p-3 bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl overflow-hidden"
+          >
+            <video
+              ref={demoVideoRef}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              className="w-full aspect-video rounded-2xl bg-black"
+              aria-label="DevOnboard.ai application demonstration"
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest">
-                  Recommended
-                </div>
-              )}
-              
-              <div className="mb-8">
-                <div className="flex items-center gap-3 mb-4">
-                    <plan.icon className="text-indigo-400" size={28} />
-                    <h3 className="text-2xl font-bold">{plan.name}</h3>
-                </div>
-                <p className="text-slate-500 text-sm mb-6">{plan.description}</p>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-5xl font-black">
-                    ${plan.price[frequency]}
-                  </span>
-                  <span className="text-slate-500 text-sm">/mo</span>
-                </div>
-              </div>
+              <source src="/demo.mp4" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>
+          </motion.div>
 
-              <div className="space-y-4 mb-10 flex-grow">
-                {plan.features.map((feat, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-sm text-slate-300 font-medium">
-                    <Check size={16} className="text-indigo-500" /> {feat}
-                  </div>
-                ))}
-              </div>
+        </section>
 
-              <button className={`w-full py-5 rounded-2xl font-black text-lg transition-all active:scale-95 ${
-                plan.popular ? 'bg-indigo-600 text-white shadow-xl shadow-indigo-600/20 hover:bg-indigo-500' : 'bg-white/5 border border-white/10 text-white hover:bg-white/10'
-              }`}>
-                {plan.cta}
+        <section className="relative z-10 w-full py-24 px-6 text-center">
+
+          <div className="max-w-5xl mx-auto rounded-3xl border border-indigo-500/20 bg-white/5 backdrop-blur-xl p-10 md:p-16">
+            <h2 className="text-3xl md:text-5xl font-black text-white mb-6">
+              Ready to explore your next codebase?
+            </h2>
+
+            <p className="text-slate-400 mb-8">
+              Connect a repository. Ask a question. Start understanding.
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-4">
+
+              <button
+                onClick={() => setAuthMode('signup')}
+                className="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all"
+              >
+                Get Started
               </button>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+
+              <a
+                href="https://github.com/meenaljo2006/DevOnboard.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 rounded-xl bg-white/5 border border-white/10 text-white flex items-center gap-2 hover:bg-white/10"
+              >
+                <Github size={18} />
+                View on GitHub
+              </a>
+
+            </div>
+          </div>
+        </section>
 
         </motion.div>
       </main>

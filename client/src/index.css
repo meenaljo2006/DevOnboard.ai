@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+html,
+body,
+#root {
+  min-width: 1440px;
+}
+
 body {
   margin: 0;
   background-color: #fefeff; 
