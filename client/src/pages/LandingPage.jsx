@@ -85,7 +85,7 @@ const LandingPage = () => {
       </div>
 
       {/*NAVBAR*/}
-      <nav className="fixed top-3 left-0 right-0 z-50 flex justify-between items-center px-10 py-2 max-w-7xl mx-auto backdrop-blur-md bg-white/5 border-b border-white/10 mt-2 rounded-2xl">
+      <nav className="fixed top-3 left-0 right-0 z-50 flex justify-between items-center px-10 py-2 max-w-5xl mx-auto backdrop-blur-md bg-white/5 border-b border-white/10 mt-2 rounded-2xl">
         <div className="flex items-center gap-2 font-bold text-2xl text-white">
           <div className="p-2">
             <Brain size={24} className="text-white" />
