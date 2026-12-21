@@ -8,11 +8,35 @@
 [![Pinecone](https://img.shields.io/badge/Vector_DB-Pinecone-111827)](https://www.pinecone.io/)
 [![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
+## Problem Statement
+
+When developers join a new project or contribute to an
+unfamiliar GitHub repository, understanding the existing
+codebase can be difficult and time-consuming.
+
+Developers often need to manually explore multiple files,
+understand project architecture, trace code relationships,
+and read incomplete documentation before they can start
+contributing.
+
+DevOnboard.ai was developed to simplify this process by
+allowing developers to interact with a repository using
+natural-language questions.
+
 ## Overview
 
 **DevOnboard.ai** is a full-stack, AI-assisted codebase exploration application designed to make onboarding to unfamiliar GitHub repositories easier. Users can submit a repository URL, index its source code, browse its file structure, and ask natural-language questions about the project.
 
 The application combines **retrieval-augmented generation (RAG)** with Google Gemini and Pinecone so responses can use relevant code snippets instead of relying solely on general model knowledge. It also provides guided actions for architecture explanations, security-oriented reviews, refactoring suggestions, and README drafting.
+
+## Project Demo
+
+The following demonstration shows how DevOnboard.ai
+indexes a GitHub repository, explores source files,
+answers repository-specific questions, provides source
+references, and generates documentation.
+
+[Watch Demo Video](./client/public/devOnboardExplanation.ai.mp4) 
 
 ## Features
 
